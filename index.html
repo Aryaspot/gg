@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Cute Flower Fall</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <audio id="music" src="take_a_chance_with_me.mp3" loop></audio>
+
+  <button class="play" onclick="toggleMusic()">🎵 Play / Pause</button>
+
+  <script>
+    const music = document.getElementById("music");
+    const icons = ["🌸", "🌼", "🌺", "🐝", "💖"];
+
+    function toggleMusic() {
+      music.paused ? music.play() : music.pause();
+    }
+
+    function createCute() {
+      const item = document.createElement("div");
+      item.className = "cute";
+      item.innerText = icons[Math.floor(Math.random() * icons.length)];
+
+      item.style.left = Math.random() * window.innerWidth + "px";
+      item.style.fontSize = (20 + Math.random() * 40) + "px";
+      item.style.animationDuration = (4 + Math.random() * 4) + "s";
+      item.style.animationDelay = Math.random() * 2 + "s";
+
+      document.body.appendChild(item);
+
+      setTimeout(() => {
+        item.remove();
+      }, 9000);
+    }
+
+    setInterval(createCute, 200);
+  </script>
+
+</body>
+</html>
